@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Nekludov portfolio</title>
+<meta name="claude:search" content="A dark, one-page developer portfolio and business card for an entry-level software engineer. Visitors read a short intro, browse three featured projects with their tech stacks, results and links, scan skills, education and experience, and find contact links. It looks like a sleek dark personal site with a portrait photo and floating highlight cards, with sections that snap into place as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1214;--s1:#161a1e;--s2:#1d2227;--line:#2a3036;--ink:#eceff1;--mut:#a2abb3;--acc:#ff7a59;--ice:#9cc9ff;--todo:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:clamp(36px,5.2vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.015em}
+h3{font-size:22px}
+p{margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.todo{color:var(--todo);border-bottom:1px dashed var(--todo);cursor:help}
+.draft{background:#2a2414;color:var(--todo);font-size:14px;text-align:center;padding:8px 16px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(15,18,20,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Sora,sans-serif;font-weight:600;font-size:18px;margin-right:auto}
+nav b i{font-style:normal;color:var(--acc)}
+nav a{text-decoration:none;color:var(--mut);font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--mut)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+.btn.p:hover{background:#ff906f}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+.hero .wrap{isolation:isolate}
+.hero{background:radial-gradient(1100px 600px at 85% 10%,#1b2633 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hi{color:var(--mut);font-size:18px;margin-bottom:14px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#cfd5da;max-width:34em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--mut)}
+.loc{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:var(--mut);white-space:nowrap}.loc svg{flex:none;margin-left:-3px}
+.open::before{flex:none;content:"";width:9px;height:9px;border-radius:50%;background:#7fd6a4;box-shadow:0 0 0 4px rgba(127,214,164,.18)}
+.me{position:relative;margin:0 auto;width:min(100%,460px);padding:24px 0}
+.me .ph{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px #2f373e}
+.me .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,18,20,.55));pointer-events:none}
+.me img{display:block;width:100%;height:100%;object-fit:cover}
+.me::before{content:"";position:absolute;inset:-6% -8% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,122,89,.28),transparent 65%);z-index:-1}
+.chip{position:absolute;background:rgba(22,26,30,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #2f373e;border-radius:16px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.45);max-width:240px}
+.chip strong{display:block;font-family:Sora,sans-serif;font-size:20px;color:var(--acc);line-height:1.1}
+.chip span{font-size:13px;color:var(--mut)}
+.c1{left:-28px;bottom:56px}.c2{right:-20px;top:40px}
+@media(max-width:560px){.c1{left:8px;bottom:8px}.c2{right:8px;top:8px}.chip{padding:9px 12px}.chip strong{font-size:17px}}
+
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.sec-h p{color:var(--mut);max-width:32em}
+.proj{display:grid;gap:22px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);transition:border-color .25s,transform .25s}
+.card:hover{border-color:#3a434b}
+.kind{font-size:14px;color:var(--ice);margin-bottom:10px}
+.card h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.card .d{color:#cfd5da}
+.card ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.card li{padding-left:22px;position:relative;color:#cfd5da}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.side{display:flex;flex-direction:column;gap:18px}
+.fig{background:var(--s2);border-radius:14px;padding:18px 20px}
+.fig strong{display:block;font-family:Sora,sans-serif;font-size:34px;line-height:1.05;color:var(--acc)}
+.fig span{color:var(--mut);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn i{font-size:18px;line-height:1}
+.chips i{font-size:15px;line-height:1}
+.chips span{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--s2);color:#d6dce1;border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;justify-content:flex-end}
+.links .btn{min-height:40px;font-size:14px;padding:0 16px}
+.nda{font-size:14px;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+
+.alt{background:var(--s1)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sk{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sk h3{font-size:17px;margin-bottom:14px;color:var(--ice)}
+
+.edu{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.step{position:relative;padding:0 0 34px 30px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.step .when{font-size:14px;color:var(--mut)}
+.step h3{font-size:20px;margin:4px 0 6px}
+.step p{color:#cfd5da}
+.aw{margin:12px 0 0;padding-left:18px;color:#cfd5da}.aw li{margin-top:6px}.aw b{color:var(--ink);font-weight:600}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;column-gap:12px;row-gap:9px;align-items:center;background:var(--s2);border-radius:14px;padding:16px 18px}.bars p{grid-column:1/-1;font-size:14px;color:var(--mut);margin-bottom:4px}
+.bar{display:contents;font-size:13px;color:#d6dce1}.bar span{white-space:nowrap;font-size:13px;color:#d6dce1}.bar.top span{color:var(--ink)}.bar i{display:block;height:10px;border-radius:5px;background:#3a434b}.bar.top i{background:var(--acc)}.bar em{font-style:normal;text-align:right;color:var(--mut);font-size:13px}.bar.top em{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+
+.contact{background:linear-gradient(160deg,#1b2633,#0f1214 70%)}
+.contact .wrap{text-align:center;max-width:760px}
+.contact p{color:#cfd5da;margin:18px auto 30px;font-size:18px}
+.contact .cta{justify-content:center}
+footer a{color:var(--ink)}
+footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+
+
+/* section-by-section scrolling */
+html{scroll-snap-type:y proximity}
+.wrap{width:100%}
+.hero,#contact{min-height:calc(100svh - 58px);display:grid;align-content:center}
+.hero,#projects,#skills,#contact,.card{scroll-snap-align:start}
+#about{margin-top:clamp(56px,8vw,96px);scroll-margin-top:84px}
+.card{scroll-margin-top:84px}
+#projects .proj{gap:clamp(28px,5vh,56px)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.dots{position:fixed;right:22px;padding:6px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;top:50%;transform:translateY(-50%);z-index:6;display:none;flex-direction:column;gap:14px}
+.dots a{width:10px;height:10px;border-radius:50%;background:#3a434b;transition:background .3s,transform .3s}
+.dots a.on{background:var(--acc);transform:scale(1.35)}
+@media(min-width:1000px){.dots{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.js .rv{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap,.card,.two{grid-template-columns:minmax(0,1fr)}.me{order:-1;width:min(100%,340px)}}
+@media(max-width:520px){nav .links-n{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<nav><div class="wrap">
+  <b>Daniel Nekludov<i>.</i></b>
+  <span class="links-n" style="display:flex;gap:20px"><a href="#projects">Projects</a><a href="#skills">Skills</a></span>
+  <a href="#contact" class="btn" style="min-height:38px;color:var(--ink)">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="hi">Hi, I'm Daniel Nekludov</p>
+    <h1>I build reliable back ends and the apps on top of them.</h1>
+    <p class="lead">B.Sc. Software Engineering graduate and M.Sc. Computer Science student at the Open University of Israel. I build clean REST APIs, well-tested services and pipelines that ship on their own. My machine learning capstone with Emerson Spectronix won the Final-Year Project Excellence Award.</p>
+    <div class="cta">
+      <a class="btn p" href="#projects">See my work</a>
+      <a class="btn" href="https://github.com/Player1IL"><i class="devicon-github-original"></i>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/daniel-nekludov"><i class="devicon-linkedin-plain" style="color:#0a66c2"></i>LinkedIn</a>
+    </div>
+    <p class="open">Open to Software Engineer, Full-stack and Backend roles</p>
+    <p class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Rishon LeZion, Israel</p>
+  </div>
+
+  <figure class="me">
+    <div class="ph"><img src="assets/photo.jpg" alt="Portrait of Daniel Nekludov" width="520" height="520"></div>
+    <figcaption class="chip c1"><strong>0.997 R²</strong><span>ML capstone with Emerson Spectronix</span></figcaption>
+    <figcaption class="chip c2"><strong>Excellence Award</strong><span>Final-year project, SCE</span></figcaption>
+  </figure>
+</div></header>
+
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-h"><h2>Featured projects</h2><p>Three projects that show how I design, test and ship software, from the database up.</p></div>
+  <div class="proj" id="plist"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <div class="sec-h"><h2>What I work with</h2><p>Tools I have used in shipped projects, coursework and my public repositories.</p></div>
+  <div class="skills" id="slist"></div>
+</div>
+<div class="wrap two" id="about">
+  <div>
+    <h2 style="margin-bottom:36px">Education</h2>
+    <div class="edu">
+      <div class="step"><p class="when">Oct 2026 to present</p><h3>M.Sc. Computer Science</h3><p>The Open University of Israel, Tel Aviv</p></div>
+      <div class="step"><p class="when">Oct 2021 to Sep 2025</p><h3>B.Sc. Software Engineering</h3><p>Sami Shamoon College of Engineering (SCE), Ashdod</p>
+        <ul class="aw"><li><b>Final-Year Project Excellence Award</b> for the machine learning project with Emerson Spectronix</li><li><b>Rector-President's Excellence Award</b>, fourth year of studies</li></ul></div>
+    </div>
+  </div>
+  <div>
+    <h2 style="margin-bottom:36px">Experience</h2>
+    <div class="edu">
+      <div class="step"><p class="when">Jul 2019 to Oct 2021 · Rishon LeZion</p><h3>Deputy IT Manager, YCD Atmosphere</h3><p>Led a team of field IT agents, ran onboarding and training for new IT staff, and supported company-wide IT projects alongside day-to-day user support.</p></div>
+      <div class="step"><p class="when">Jun 2016 to Feb 2019 · Tel HaShomer</p><h3>Production Planning and Control Engineer, IDF (MASH"A 7000)</h3><p>Analysed workflow bottlenecks and resource needs to cut material waste, and kept production records accurate so orders shipped on time.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I'm looking for my first full-time role as a software engineer. If you're hiring for backend or full-stack, I'd love to hear from you.</p>
+  <div class="cta">
+    <a class="btn p" href="mailto:danielnekludov@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>danielnekludov@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/daniel-nekludov"><i class="devicon-linkedin-plain" style="color:#0a66c2"></i>LinkedIn</a>
+    <a class="btn" href="https://github.com/Player1IL"><i class="devicon-github-original"></i>GitHub</a>
+  </div>
+</div></section>
+
+<nav class="dots" aria-label="Sections"><a href="#top" title="Intro"></a><a href="#projects" title="Projects"></a><a href="#skills" title="Skills and background"></a><a href="#contact" title="Contact"></a></nav>
+
+<footer>© 2026 Daniel Nekludov · Rishon LeZion, Israel · <a href="https://www.linkedin.com/in/daniel-nekludov">LinkedIn</a> · <a href="https://github.com/Player1IL">GitHub</a></footer>
+
+<script>
+{
+const P=[
+ {kind:"B.Sc. capstone with Emerson Spectronix · Machine learning · 2025",t:"Gas concentration detection with machine learning",
+  d:"Industrial gas sensors read light absorption across the UV spectrum. With a teammate, I built the pipeline that turns those raw spectra into an accurate concentration reading (ppm) for hydrogen sulfide, in collaboration with the gas-detection company Emerson Spectronix.",
+  pts:["Preprocessing pipeline in Python and Pandas for 256-point UV spectra (188 to 292 nm): offset and drift correction, smoothing, and normalisation based on the Beer-Lambert law",
+       "Feature engineering: degree-2 polynomial terms on the 15 most correlated wavelengths, then Random Forest importance ranking to keep the 300 most useful features",
+       "Two-phase tuning: 100 to 150 iterations of randomised search, then a focused grid search around the best values",
+       "Compared six tuned regressors and a 5-fold stacking ensemble, each saved as a standalone model and judged by R², RMSE, residual plots and industry accuracy bounds",
+       "Support Vector Regression won and was the only model inside industry accuracy limits; it also beat the ensemble",
+       "Won the Final-Year Project Excellence Award. Tracked in Jira and GitHub with milestone-based sprints"],
+  figs:[["0.997","R² of the best model (SVR)"],["13.1","ppm RMSE, down from 41 with linear regression"]],
+  bars:[["SVR",13.11],["MLP",17.27],["Gradient boosting",32.02],["Random forest",36.25],["Ensemble",39.02],["Ridge",41.01],["Extra trees",41.83]],
+  st:["Python","scikit-learn","Pandas","NumPy","Matplotlib","joblib","Jira"],
+  nda:"Source code is under NDA with Emerson Spectronix. Happy to walk through the design and results in an interview."},
+ {kind:"Group project · Full-stack · 2025",t:"SkyBook: flight booking platform",
+  d:"A full-stack web app for searching flights, booking seats and looking up reservations in real time, built by a team of three with a production-style delivery pipeline.",
+  pts:["Modular REST API in Node.js and Express, with Sequelize models over PostgreSQL, health checks and a data seeder",
+       "React 19 front end (Vite) for search, booking and booking lookup",
+       "Docker Compose brings up Postgres, seeder, API and UI with one script, identical for the whole team",
+       "Automated tests on both sides: Mocha and Chai against a live Postgres, React Testing Library with Vitest",
+       "GitHub Actions pipeline runs lint, tests, integration checks and npm audit, then builds images and deploys to Google Cloud Run"],
+  figs:[["63","of 84 commits were mine, the most on the team"],["6","CI/CD jobs from lint to Cloud Run deploy"]],
+  st:["Node.js","Express","PostgreSQL","Sequelize","React","Docker","GitHub Actions","Google Cloud Run","Mocha","Vitest"],
+  ln:[["Code on GitHub","https://github.com/DavidMoa26/flights"]]},
+ {kind:"Software Safety project · Security · 2025",t:"Two-factor authentication app",
+  d:"A full-stack login system that adds time-based one-time passwords, so an account stays safe even when its password leaks. Works with Google Authenticator, Authy and similar apps.",
+  pts:["Password step, then a 6-digit TOTP step; enrolment by scanning a QR code generated on the server",
+       "bcrypt-hashed passwords, JWT sessions that expire after a day, Helmet secure headers",
+       "Auth endpoints rate-limited to 10 requests per 15 minutes per IP against brute force",
+       "Jest test suite running against an in-memory MongoDB, so tests need no external database"],
+  figs:[["10/15m","rate limit on login and 2FA endpoints"],["16","backend unit and integration tests"]],
+  st:["Node.js","Express 5","MongoDB","Mongoose","React","Tailwind CSS","JWT","bcrypt","Jest"],
+  ln:[["Code on GitHub","https://github.com/Player1IL/2FA-Project"]]}
+];
+const S=[
+ ["Languages",["JavaScript","Python","Java","C#","C++","SQL"]],
+ ["Back end and full-stack",["Node.js","Express","REST APIs","React","Next.js","HTML and CSS"]],
+ ["Databases",["PostgreSQL","MySQL","MongoDB","Sequelize","Mongoose"]],
+ ["Machine learning",["scikit-learn","Pandas","Regression and ensemble models","Hyperparameter tuning"]],
+ ["DevOps and cloud",["Docker","GitHub Actions","CI/CD","Google Cloud","Postman"]],
+ ["Ways of working",["Agile","Jira","Confluence","Git and GitHub","Claude, ChatGPT and Copilot"]]
+];
+const IC={"JavaScript":"javascript-plain","Python":"python-plain","Java":"java-plain","C#":"csharp-plain","C++":"cplusplus-plain","Node.js":"nodejs-plain","Express":"express-original w","Express 5":"express-original w","React":"react-original","Next.js":"nextjs-plain w","HTML and CSS":"html5-plain","PostgreSQL":"postgresql-plain","MySQL":"mysql-original","MongoDB":"mongodb-plain","Sequelize":"sequelize-plain","Mongoose":"mongoose-original","scikit-learn":"scikitlearn-plain","Pandas":"pandas-plain w","NumPy":"numpy-plain","Matplotlib":"matplotlib-plain","Docker":"docker-plain","GitHub Actions":"githubactions-plain","Google Cloud":"googlecloud-plain","Google Cloud Run":"googlecloud-plain","Postman":"postman-plain","Jira":"jira-plain","Confluence":"confluence-plain","Git and GitHub":"git-plain","Tailwind CSS":"tailwindcss-original","Mocha":"mocha-plain","Vitest":"vitest-plain","Jest":"jest-plain","CI/CD":"githubactions-plain"};
+const ic=x=>{const v=IC[x];if(!v)return "";const [c,w]=v.split(" ");return `<i class="devicon-${c}${w?"":" colored"}"${w?' style="color:#eceff1"':""} aria-hidden="true"></i>`};
+const bars=b=>{const m=Math.max(...b.map(x=>x[1]));return `<div class="bars"><p>Error by model, RMSE in ppm (lower is better)</p>${b.map((x,i)=>`<div class="bar${i?"":" top"}"><span>${x[0]}</span><i style="width:${(x[1]/m*100).toFixed(1)}%"></i><em>${x[1].toFixed(1)}</em></div>`).join("")}</div>`};
+document.getElementById("plist").innerHTML=P.map(p=>`<article class="card">
+ <div><p class="kind">${p.kind}</p><h3>${p.t}</h3><p class="d">${p.d}</p><ul>${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="side">
+  <div class="figs">${p.figs.map(f=>`<div class="fig"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join("")}</div>
+  <div class="chips">${p.st.map(s=>`<span>${ic(s)}${s}</span>`).join("")}</div>
+  ${p.bars?bars(p.bars):""}
+  ${p.nda?`<p class="nda">${p.nda}</p>`:""}
+  <div class="links">${(p.ln||[]).map(l=>`<a class="btn" href="${l[1]}"><i class="devicon-github-original"></i>${l[0]} ↗</a>`).join("")}</div>
+ </div></article>`).join("");
+document.getElementById("slist").innerHTML=S.map(s=>`<div class="sk"><h3>${s[0]}</h3><div class="chips">${s[1].map(x=>`<span>${ic(x)}${x}</span>`).join("")}</div></div>`).join("");
+
+const R=document.documentElement;R.classList.add("js");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mark=(sel,step)=>document.querySelectorAll(sel).forEach(par=>[...par.children].forEach((e,i)=>{e.classList.add("rv");e.style.setProperty("--d",(i*step).toFixed(2)+"s")}));
+mark(".card ul",0.06);mark(".chips",0.03);mark(".skills",0.07);mark(".edu",0.12);mark(".figs",0.1);
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("in",e.isIntersecting)),{threshold:0});
+document.querySelectorAll(".rv").forEach(e=>seen.observe(e));
+const ids=["top","projects","skills","contact"],secs=ids.map(id=>document.getElementById(id)),dots=[...document.querySelectorAll(".dots a")];
+const cl=(v)=>Math.max(0,Math.min(1,v));
+let tick=false;
+const frame=()=>{tick=false;const h=innerHeight;
+  let cur=0;secs.forEach((el,i)=>{if(el.getBoundingClientRect().top<=h*0.45)cur=i});
+  if(innerHeight+scrollY>=R.scrollHeight-4)cur=secs.length-1;
+  dots.forEach((d,i)=>d.classList.toggle("on",i===cur));
+};
+const ask=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);frame();
+}
+</script>
+</body>
+</html>
