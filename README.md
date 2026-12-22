@@ -6,7 +6,18 @@ A single-page personal website: intro, featured projects, skills, education, exp
 - Fonts from Google Fonts, tech logos from [Devicon](https://devicon.dev/) via jsDelivr.
 - Open `index.html` in a browser to view it locally.
 
+## Structure
+
+```
+index.html      page markup (nav, hero, sections, footer)
+css/style.css   all styles, grouped by section with a table of contents at the top
+js/data.js      content: projects, skills and the logo for each tech tag
+js/main.js      renders projects and skills, scroll animations, section dots
+assets/         images
+```
+
+To add or edit a project or skill, change `js/data.js` only.
+
 ## Deploying
 
 Any static host works. For GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
-Note that Pages on a private repository needs a paid GitHub plan; otherwise make the repo public or use Netlify, Vercel or Cloudflare Pages.
