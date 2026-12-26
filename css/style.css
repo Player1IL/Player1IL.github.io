@@ -323,7 +323,7 @@ h3 { font-size: 22px; }
 .highlight span { color: var(--muted); font-size: 13px; }
 
 .highlight--bottom { left: -28px; bottom: 56px; }
-.highlight--top    { right: -40px; top: 40px; }
+.highlight--top    { right: -60px; top: 40px; }
 
 
 /* 6. Projects -------------------------------------------------------------- */
