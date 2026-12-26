@@ -4,6 +4,7 @@
 window.PORTFOLIO = {
   projects: [
     {
+      featured: true, // biggest project: always first, highlighted
       kind: "B.Sc. capstone with Emerson Spectronix · Machine learning · 2025",
       title: "Gas concentration detection with machine learning",
       description:
@@ -35,6 +36,26 @@ window.PORTFOLIO = {
       tech: ["Python", "scikit-learn", "Pandas", "NumPy", "Matplotlib", "joblib", "Jira"],
       note: "Source code is under NDA with Emerson Spectronix. Happy to walk through the design and results in an interview.",
       links: [],
+    },
+    {
+      kind: "Personal project · Desktop app · 2026",
+      title: "Instanslator: offline screen translator",
+      description:
+        "A Windows app that translates any text on screen. Press a hotkey, drag a box around text in any app, game, video or image, and it reads and translates it entirely on your PC, so nothing you capture is sent anywhere.",
+      points: [
+        "Global hotkey and a snip overlay that freezes the screen, so even text that vanishes on click can be captured",
+        "OCR with Tesseract 5 and the OCR built into Windows, behind a shared engine interface that picks the best engine per language",
+        "Neural translation with Opus-MT models I exported to ONNX and quantized, running on ONNX Runtime",
+        "17 languages; pairs without a direct model are translated through English automatically, and Hebrew and Arabic are handled right-to-left",
+        "Language packs download on demand from Hugging Face, are verified against published checksums, and can be removed or moved to another drive",
+        "Layered .NET 10 solution: an engine-agnostic core with no package dependencies, separate OCR and translation engines, and xUnit tests",
+      ],
+      stats: [
+        { value: "17", label: "languages, any pair via English pivot" },
+        { value: "0", label: "bytes of your captures sent online" },
+      ],
+      tech: ["C#", ".NET 10", "WPF", "ONNX Runtime", "Tesseract OCR", "Windows OCR", "xUnit", "Python"],
+      links: [{ label: "Code on GitHub", url: "https://github.com/Player1IL/Instanslator" }],
     },
     {
       kind: "Group project · Full-stack · 2025",
@@ -91,6 +112,9 @@ window.PORTFOLIO = {
     "Python": { icon: "python-plain" },
     "Java": { icon: "java-plain" },
     "C#": { icon: "csharp-plain" },
+    ".NET 10": { icon: "dotnetcore-plain" },
+    "WPF": { icon: "windows11-original" },
+    "Windows OCR": { icon: "windows11-original" },
     "C++": { icon: "cplusplus-plain" },
     "Node.js": { icon: "nodejs-plain" },
     "Express": { icon: "express-original", mono: true },

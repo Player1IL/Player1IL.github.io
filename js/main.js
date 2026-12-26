@@ -50,8 +50,9 @@
 
   function renderProject(p) {
     return `
-      <article class="project-card">
+      <article class="project-card${p.featured ? " project-card--featured" : ""}">
         <div>
+          ${p.featured ? `<p class="featured-badge">★ Flagship project</p>` : ""}
           <p class="project-kind">${p.kind}</p>
           <h3>${p.title}</h3>
           <p class="project-desc">${p.description}</p>
@@ -71,7 +72,9 @@
     return `<div class="skill-card"><h3>${s.group}</h3>${renderTags(s.items)}</div>`;
   }
 
-  document.getElementById("project-list").innerHTML = projects.map(renderProject).join("");
+  // The featured project always comes first, whatever its place in data.js
+  const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  document.getElementById("project-list").innerHTML = ordered.map(renderProject).join("");
   document.getElementById("skill-grid").innerHTML = skills.map(renderSkill).join("");
 
 
