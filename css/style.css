@@ -45,7 +45,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
-  scroll-snap-type: y proximity;
 }
 
 body {
@@ -111,9 +110,6 @@ h3 { font-size: 22px; }
   color: var(--muted);
 }
 
-/* Each main section is a scroll stop */
-#top, #projects, #skills, #contact, .project-card { scroll-snap-align: start; }
-.project-card { scroll-margin-top: 84px; }
 
 
 /* 4. Navigation and buttons ----------------------------------------------- */
@@ -705,7 +701,6 @@ h3 { font-size: 22px; }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-    scroll-snap-type: none;
   }
 
   *,
