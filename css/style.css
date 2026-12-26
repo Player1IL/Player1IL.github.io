@@ -323,7 +323,7 @@ h3 { font-size: 22px; }
 .highlight span { color: var(--muted); font-size: 13px; }
 
 .highlight--bottom { left: -28px; bottom: 56px; }
-.highlight--top    { right: -20px; bottom: 20px; }
+.highlight--top    { right: -20px; top: 40px; }
 
 
 /* 6. Projects -------------------------------------------------------------- */
@@ -691,7 +691,7 @@ h3 { font-size: 22px; }
   .highlight { padding: 9px 12px; }
   .highlight strong { font-size: 17px; }
   .highlight--bottom { left: 8px; bottom: 8px; }
-  .highlight--top { right: 8px; top: 8px; bottom: auto; }
+  .highlight--top { right: 8px; top: 8px; }
 }
 
 @media (max-width: 520px) {
